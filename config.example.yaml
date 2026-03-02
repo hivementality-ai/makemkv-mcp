@@ -1,0 +1,21 @@
+server:
+  host: "0.0.0.0"
+  port: 8099
+  transport: "stdio"                # "stdio" or "streamable_http"
+
+makemkv:
+  binary: "makemkvcon"              # Path or name of makemkvcon binary
+  default_output: "~/makemkv-output"
+  min_title_length: 120             # Seconds, for auto-rip filtering
+  timeout: 7200                     # Max seconds for a single rip
+
+auto_rip:
+  enabled: false
+  poll_interval: 30                 # Seconds between drive polls
+  strategy: "longest"               # "longest", "all", or "min_duration"
+  eject_after: true                 # Eject disc after successful rip
+
+notifications:
+  agent_notify: true                # Send notifications back to MCP agent
+  discord_webhook: null             # Discord webhook URL
+  webhook_url: null                 # Generic webhook URL (POST JSON)

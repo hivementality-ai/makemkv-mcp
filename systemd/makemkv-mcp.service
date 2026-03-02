@@ -1,0 +1,15 @@
+[Unit]
+Description=MakeMKV MCP Server
+After=network.target
+
+[Service]
+Type=simple
+User={USER}
+ExecStart={PYTHON} -m makemkv_mcp.server --transport streamable_http
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
